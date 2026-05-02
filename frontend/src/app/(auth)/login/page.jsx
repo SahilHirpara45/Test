@@ -33,7 +33,6 @@ export default function LoginPage() {
         justifyContent: "center",
         px: 2,
         py: 6,
-        background: "linear-gradient(135deg, #EEF2FF 0%, #FDF2F8 50%, #F0FDF4 100%)",
       }}
     >
       <LoginForm />

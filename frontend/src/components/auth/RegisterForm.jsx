@@ -18,19 +18,13 @@ import {
   Avatar,
   Divider,
   LinearProgress,
-  Tooltip,
 } from "@mui/material";
 import {
-  Person as PersonIcon,
-  Email as EmailIcon,
-  Lock as LockIcon,
   Visibility,
   VisibilityOff,
   PhotoCamera as PhotoIcon,
   Image as ImageIcon,
-  HowToReg as RegisterIcon,
   Close as CloseIcon,
-  InfoOutlined as InfoIcon,
 } from "@mui/icons-material";
 import { registerUser } from "../../features/auth/authThunks";
 import { selectAuthLoading, selectAuthError, clearError } from "../../features/auth/authSlice";
@@ -38,32 +32,32 @@ import { registerSchema } from "../../utils/validationSchemas";
 
 const PasswordStrengthBar = ({ password }) => {
   const getStrength = () => {
-    if (!password) return { value: 0, label: "", color: "error" };
+    if (!password) return { value: 0, label: "" };
     let score = 0;
     if (password.length >= 6) score++;
     if (password.length >= 10) score++;
     if (/[A-Z]/.test(password)) score++;
     if (/[0-9]/.test(password)) score++;
     if (/[^A-Za-z0-9]/.test(password)) score++;
-    if (score <= 1) return { value: 20, label: "Weak", color: "error" };
-    if (score === 2) return { value: 40, label: "Fair", color: "warning" };
-    if (score === 3) return { value: 60, label: "Good", color: "info" };
-    if (score === 4) return { value: 80, label: "Strong", color: "success" };
-    return { value: 100, label: "Very Strong", color: "success" };
+    if (score <= 1) return { value: 20, label: "Weak" };
+    if (score === 2) return { value: 40, label: "Fair" };
+    if (score === 3) return { value: 60, label: "Good" };
+    if (score === 4) return { value: 80, label: "Strong" };
+    return { value: 100, label: "Very Strong" };
   };
 
-  const { value, label, color } = getStrength();
+  const { value, label } = getStrength();
   if (!password) return null;
 
   return (
     <Box sx={{ mt: 0.5, mb: 1 }}>
-      <LinearProgress variant="determinate" value={value} color={color} sx={{ height: 4, borderRadius: 2 }} />
-      <Typography variant="caption" color={`${color}.main`} fontWeight={600}>{label}</Typography>
+      <LinearProgress variant="determinate" value={value} sx={{ height: 4 }} />
+      <Typography variant="caption">{label}</Typography>
     </Box>
   );
 };
 
-const ImageUploadField = ({ label, name, value, onChange, error, helperText, icon: Icon, accept }) => {
+const ImageUploadField = ({ label, name, value, onChange, error, helperText, icon: Icon }) => {
   const inputRef = useRef(null);
   const [preview, setPreview] = useState(null);
 
@@ -84,27 +78,24 @@ const ImageUploadField = ({ label, name, value, onChange, error, helperText, ico
 
   return (
     <Box>
-      <Typography variant="body2" fontWeight={600} gutterBottom color="text.secondary">{label}</Typography>
+      <Typography variant="body2" fontWeight={600} gutterBottom>{label}</Typography>
       <Box
         onClick={() => inputRef.current?.click()}
         sx={{
-          position: "relative",
-          border: "2px dashed",
+          border: "1px dashed",
           borderColor: error ? "error.main" : "divider",
-          borderRadius: 3,
           p: 2,
           cursor: "pointer",
           display: "flex",
           alignItems: "center",
           gap: 2,
-          transition: "border-color 0.2s, background-color 0.2s",
-          "&:hover": { borderColor: "primary.main", backgroundColor: "action.hover" },
+          "&:hover": { borderColor: "text.primary" },
         }}
       >
         <input
           ref={inputRef}
           type="file"
-          accept={accept || "image/jpeg,image/png,image/webp"}
+          accept="image/jpeg,image/png,image/webp"
           style={{ display: "none" }}
           onChange={handleChange}
         />
@@ -114,29 +105,18 @@ const ImageUploadField = ({ label, name, value, onChange, error, helperText, ico
             <Avatar
               src={preview}
               variant={name === "coverImage" ? "rounded" : "circular"}
-              sx={{ width: name === "coverImage" ? 80 : 52, height: 52, objectFit: "cover" }}
+              sx={{ width: name === "coverImage" ? 80 : 48, height: 48 }}
             />
             <IconButton
               size="small"
               onClick={handleRemove}
-              sx={{
-                position: "absolute",
-                top: -8,
-                right: -8,
-                bgcolor: "error.main",
-                color: "white",
-                width: 20,
-                height: 20,
-                "&:hover": { bgcolor: "error.dark" },
-              }}
+              sx={{ position: "absolute", top: -8, right: -8, width: 20, height: 20 }}
             >
               <CloseIcon sx={{ fontSize: 12 }} />
             </IconButton>
           </Box>
         ) : (
-          <Box sx={{ width: 52, height: 52, borderRadius: 2, bgcolor: "action.selected", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-            <Icon sx={{ color: "text.disabled", fontSize: 24 }} />
-          </Box>
+          <Icon sx={{ fontSize: 24 }} />
         )}
 
         <Box sx={{ flexGrow: 1, minWidth: 0 }}>
@@ -145,11 +125,11 @@ const ImageUploadField = ({ label, name, value, onChange, error, helperText, ico
           ) : (
             <Typography variant="body2" color="text.secondary">Click to upload</Typography>
           )}
-          <Typography variant="caption" color="text.disabled">JPEG, PNG, WebP · Max 5 MB</Typography>
+          <Typography variant="caption" color="text.secondary">JPEG, PNG, WebP · Max 5 MB</Typography>
         </Box>
       </Box>
       {error && (
-        <Typography variant="caption" color="error" sx={{ ml: 1.5, mt: 0.5, display: "block" }}>{helperText}</Typography>
+        <Typography variant="caption" color="error" sx={{ ml: 0.5, mt: 0.5, display: "block" }}>{helperText}</Typography>
       )}
     </Box>
   );
@@ -183,20 +163,14 @@ export default function RegisterForm() {
   });
 
   return (
-    <Paper
-      elevation={0}
-      sx={{ p: { xs: 3, sm: 5 }, borderRadius: 4, border: "1px solid", borderColor: "divider", width: "100%", maxWidth: 520 }}
-    >
-      <Box sx={{ textAlign: "center", mb: 4 }}>
-        <Box sx={{ width: 56, height: 56, borderRadius: "16px", background: "linear-gradient(135deg, #6366F1, #EC4899)", display: "flex", alignItems: "center", justifyContent: "center", mx: "auto", mb: 2 }}>
-          <RegisterIcon sx={{ color: "white", fontSize: 28 }} />
-        </Box>
-        <Typography variant="h4" fontWeight={800} gutterBottom>Create account</Typography>
-        <Typography variant="body2" color="text.secondary">Join us today — it only takes a minute</Typography>
-      </Box>
+    <Paper variant="outlined" sx={{ p: { xs: 3, sm: 4 }, width: "100%", maxWidth: 500 }}>
+      <Typography variant="h5" fontWeight={700} gutterBottom>Create Account</Typography>
+      <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+        Fill in the details below to register.
+      </Typography>
 
       {serverError && (
-        <Alert severity="error" sx={{ mb: 3, borderRadius: 2 }} onClose={() => dispatch(clearError())}>{serverError}</Alert>
+        <Alert severity="error" sx={{ mb: 2 }} onClose={() => dispatch(clearError())}>{serverError}</Alert>
       )}
 
       <Box component="form" onSubmit={formik.handleSubmit} noValidate>
@@ -205,8 +179,7 @@ export default function RegisterForm() {
           value={formik.values.name} onChange={formik.handleChange} onBlur={formik.handleBlur}
           error={formik.touched.name && Boolean(formik.errors.name)}
           helperText={formik.touched.name && formik.errors.name}
-          InputProps={{ startAdornment: (<InputAdornment position="start"><PersonIcon sx={{ color: "text.disabled", fontSize: 20 }} /></InputAdornment>) }}
-          sx={{ mb: 2.5 }}
+          sx={{ mb: 2 }}
         />
 
         <TextField
@@ -214,8 +187,7 @@ export default function RegisterForm() {
           value={formik.values.email} onChange={formik.handleChange} onBlur={formik.handleBlur}
           error={formik.touched.email && Boolean(formik.errors.email)}
           helperText={formik.touched.email && formik.errors.email}
-          InputProps={{ startAdornment: (<InputAdornment position="start"><EmailIcon sx={{ color: "text.disabled", fontSize: 20 }} /></InputAdornment>) }}
-          sx={{ mb: 2.5 }}
+          sx={{ mb: 2 }}
         />
 
         <TextField
@@ -225,8 +197,13 @@ export default function RegisterForm() {
           error={formik.touched.password && Boolean(formik.errors.password)}
           helperText={formik.touched.password && formik.errors.password}
           InputProps={{
-            startAdornment: (<InputAdornment position="start"><LockIcon sx={{ color: "text.disabled", fontSize: 20 }} /></InputAdornment>),
-            endAdornment: (<InputAdornment position="end"><IconButton onClick={() => setShowPassword((p) => !p)} edge="end" size="small">{showPassword ? <VisibilityOff /> : <Visibility />}</IconButton></InputAdornment>),
+            endAdornment: (
+              <InputAdornment position="end">
+                <IconButton onClick={() => setShowPassword((p) => !p)} edge="end" size="small">
+                  {showPassword ? <VisibilityOff /> : <Visibility />}
+                </IconButton>
+              </InputAdornment>
+            ),
           }}
           sx={{ mb: 0.5 }}
         />
@@ -239,10 +216,15 @@ export default function RegisterForm() {
           error={formik.touched.confirmPassword && Boolean(formik.errors.confirmPassword)}
           helperText={formik.touched.confirmPassword && formik.errors.confirmPassword}
           InputProps={{
-            startAdornment: (<InputAdornment position="start"><LockIcon sx={{ color: "text.disabled", fontSize: 20 }} /></InputAdornment>),
-            endAdornment: (<InputAdornment position="end"><IconButton onClick={() => setShowConfirm((p) => !p)} edge="end" size="small">{showConfirm ? <VisibilityOff /> : <Visibility />}</IconButton></InputAdornment>),
+            endAdornment: (
+              <InputAdornment position="end">
+                <IconButton onClick={() => setShowConfirm((p) => !p)} edge="end" size="small">
+                  {showConfirm ? <VisibilityOff /> : <Visibility />}
+                </IconButton>
+              </InputAdornment>
+            ),
           }}
-          sx={{ mb: 2.5 }}
+          sx={{ mb: 2 }}
         />
 
         <TextField
@@ -251,7 +233,7 @@ export default function RegisterForm() {
           error={formik.touched.bio && Boolean(formik.errors.bio)}
           helperText={formik.touched.bio && formik.errors.bio ? formik.errors.bio : `${formik.values.bio.length}/160`}
           inputProps={{ maxLength: 160 }}
-          sx={{ mb: 3 }}
+          sx={{ mb: 2 }}
         />
 
         <Box sx={{ display: "flex", flexDirection: "column", gap: 2, mb: 3 }}>
@@ -266,18 +248,16 @@ export default function RegisterForm() {
         </Box>
 
         <Button type="submit" fullWidth variant="contained" size="large"
-          disabled={isLoading || formik.isSubmitting} sx={{ py: 1.5, fontSize: "1rem" }}>
+          disabled={isLoading || formik.isSubmitting}>
           {isLoading ? <CircularProgress size={22} color="inherit" /> : "Create Account"}
         </Button>
       </Box>
 
-      <Divider sx={{ my: 3 }}>
-        <Typography variant="caption" color="text.disabled">OR</Typography>
-      </Divider>
+      <Divider sx={{ my: 3 }} />
 
-      <Typography variant="body2" align="center" color="text.secondary">
+      <Typography variant="body2" align="center">
         Already have an account?{" "}
-        <Link href="/login" style={{ color: "#6366F1", fontWeight: 600, textDecoration: "none" }}>Sign in</Link>
+        <Link href="/login" style={{ textDecoration: "underline" }}>Sign in</Link>
       </Typography>
     </Paper>
   );

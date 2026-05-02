@@ -12,11 +12,10 @@ export default function PageLoader({ message = "Loading..." }) {
         alignItems: "center",
         justifyContent: "center",
         gap: 2,
-        background: "linear-gradient(135deg, #EEF2FF 0%, #F5F3FF 100%)",
       }}
     >
       <CircularProgress size={48} thickness={4} />
-      <Typography variant="body1" color="text.secondary" fontWeight={500}>
+      <Typography variant="body1" fontWeight={500}>
         {message}
       </Typography>
     </Box>

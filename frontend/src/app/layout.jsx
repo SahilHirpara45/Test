@@ -14,9 +14,8 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: "AuthHub — MERN Auth System",
-  description:
-    "A full-stack MERN authentication system with JWT, file uploads, and a user dashboard.",
+  title: "",
+  description: "",
 };
 
 export default function RootLayout({ children }) {
@@ -24,13 +23,11 @@ export default function RootLayout({ children }) {
     <html lang="en" className={inter.variable}>
       <body className={inter.className}>
         <StoreProvider>
-          <AppRouterCacheProvider>
-            <ThemeProvider theme={muiTheme}>
-              <CssBaseline />
-              <Navbar />
-              <main>{children}</main>
-            </ThemeProvider>
-          </AppRouterCacheProvider>
+          <ThemeProvider theme={muiTheme}>
+            <CssBaseline />
+            <Navbar />
+            <main>{children}</main>
+          </ThemeProvider>
         </StoreProvider>
       </body>
     </html>

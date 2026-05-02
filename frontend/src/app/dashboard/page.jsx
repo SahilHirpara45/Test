@@ -86,68 +86,21 @@ function DashboardContent() {
   const avatarSrc = user?.avatar ? `${API_URL}${user.avatar}` : undefined;
 
   return (
-    <Box
-      sx={{
-        minHeight: "calc(100vh - 64px)",
-        background: "linear-gradient(180deg, #F8FAFC 0%, #EEF2FF 100%)",
-        py: 5,
-      }}
-    >
+    <Box sx={{ minHeight: "calc(100vh - 64px)", py: 5 }}>
       <Container maxWidth="lg">
         <Paper
-          elevation={0}
-          sx={{
-            p: { xs: 3, sm: 4 },
-            mb: 5,
-            borderRadius: 4,
-            background: "linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #EC4899 100%)",
-            color: "white",
-            overflow: "hidden",
-            position: "relative",
-          }}
+          variant="outlined"
+          sx={{ p: { xs: 3, sm: 4 }, mb: 5 }}
         >
-          {[
-            { size: 200, top: -80, right: -50, opacity: 0.1 },
-            { size: 140, top: 20, right: 100, opacity: 0.08 },
-            { size: 80, bottom: -20, right: 220, opacity: 0.12 },
-          ].map((circle, i) => (
-            <Box
-              key={i}
-              sx={{
-                position: "absolute",
-                width: circle.size,
-                height: circle.size,
-                borderRadius: "50%",
-                bgcolor: "white",
-                opacity: circle.opacity,
-                top: circle.top,
-                right: circle.right,
-                bottom: circle.bottom,
-                pointerEvents: "none",
-              }}
-            />
-          ))}
-
-          <Box sx={{ display: "flex", alignItems: "center", gap: 2, position: "relative" }}>
-            <Avatar
-              src={avatarSrc}
-              alt={user?.name}
-              sx={{
-                width: 64,
-                height: 64,
-                border: "3px solid rgba(255,255,255,0.4)",
-                fontSize: "1.5rem",
-                fontWeight: 700,
-                bgcolor: "rgba(255,255,255,0.2)",
-              }}
-            >
+          <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+            <Avatar src={avatarSrc} alt={user?.name} sx={{ width: 56, height: 56 }}>
               {user?.name?.[0]?.toUpperCase()}
             </Avatar>
             <Box>
-              <Typography variant="h4" fontWeight={800} gutterBottom sx={{ mb: 0.5 }}>
+              <Typography variant="h5" fontWeight={700} gutterBottom sx={{ mb: 0.5 }}>
                 Welcome back, {user?.name?.split(" ")[0]}!
               </Typography>
-              <Typography variant="body1" sx={{ opacity: 0.85 }}>
+              <Typography variant="body2" color="text.secondary">
                 Here&apos;s a look at everyone in the community.
               </Typography>
             </Box>
@@ -165,11 +118,9 @@ function DashboardContent() {
           }}
         >
           <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-            <PeopleIcon sx={{ color: "primary.main", fontSize: 28 }} />
+            <PeopleIcon fontSize="small" />
             <Box>
-              <Typography variant="h5" fontWeight={700}>
-                All Users
-              </Typography>
+              <Typography variant="h6" fontWeight={700}>All Users</Typography>
               {pagination && (
                 <Typography variant="body2" color="text.secondary">
                   {pagination.total} member{pagination.total !== 1 ? "s" : ""} total
@@ -181,7 +132,6 @@ function DashboardContent() {
                 label={`"${search}"`}
                 size="small"
                 onDelete={handleClearSearch}
-                color="primary"
                 variant="outlined"
               />
             )}
@@ -197,7 +147,7 @@ function DashboardContent() {
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <SearchIcon sx={{ fontSize: 18, color: "text.disabled" }} />
+                    <SearchIcon sx={{ fontSize: 18 }} />
                   </InputAdornment>
                 ),
                 endAdornment: searchInput ? (
@@ -222,7 +172,7 @@ function DashboardContent() {
         </Box>
 
         {error && (
-          <Alert severity="error" sx={{ mb: 3, borderRadius: 2 }}>
+          <Alert severity="error" sx={{ mb: 3 }}>
             {error}
           </Alert>
         )}
@@ -244,18 +194,12 @@ function DashboardContent() {
               ))
             : (
               <Grid item xs={12}>
-                <Box
-                  sx={{
-                    textAlign: "center",
-                    py: 10,
-                    color: "text.secondary",
-                  }}
-                >
-                  <PeopleIcon sx={{ fontSize: 64, opacity: 0.2, mb: 2 }} />
+                <Box sx={{ textAlign: "center", py: 10 }}>
+                  <PeopleIcon sx={{ fontSize: 48, opacity: 0.3, mb: 2 }} />
                   <Typography variant="h6" fontWeight={600} gutterBottom>
                     No users found
                   </Typography>
-                  <Typography variant="body2">
+                  <Typography variant="body2" color="text.secondary">
                     {search
                       ? `No results for "${search}". Try a different search.`
                       : "Be the first to join!"}
@@ -271,7 +215,6 @@ function DashboardContent() {
               count={pagination.totalPages}
               page={page}
               onChange={handlePageChange}
-              color="primary"
               size="large"
               showFirstButton
               showLastButton

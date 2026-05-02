@@ -8,7 +8,6 @@ import {
   Button,
   Avatar,
   Box,
-  IconButton,
   Menu,
   MenuItem,
   ListItemIcon,
@@ -19,8 +18,6 @@ import {
 import {
   Dashboard as DashboardIcon,
   Logout as LogoutIcon,
-  Person as PersonIcon,
-  AutoAwesome as LogoIcon,
   KeyboardArrowDown as ArrowDownIcon,
 } from "@mui/icons-material";
 import Link from "next/link";
@@ -45,46 +42,14 @@ export default function Navbar() {
   const avatarSrc = user?.avatar ? `${API_URL}${user.avatar}` : undefined;
 
   return (
-    <AppBar
-      position="sticky"
-      elevation={0}
-      sx={{
-        backgroundColor: "rgba(255,255,255,0.9)",
-        backdropFilter: "blur(12px)",
-        borderBottom: "1px solid",
-        borderColor: "divider",
-      }}
-    >
+    <AppBar position="sticky" elevation={1} color="default">
       <Toolbar sx={{ maxWidth: 1200, mx: "auto", width: "100%", px: { xs: 2, sm: 3 } }}>
         <Box
           component={Link}
           href={isAuthenticated ? "/dashboard" : "/"}
           sx={{ display: "flex", alignItems: "center", gap: 1, textDecoration: "none", flexGrow: 1 }}
         >
-          <Box
-            sx={{
-              width: 36,
-              height: 36,
-              borderRadius: "10px",
-              background: "linear-gradient(135deg, #6366F1, #EC4899)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <LogoIcon sx={{ color: "white", fontSize: 20 }} />
-          </Box>
-          <Typography
-            variant="h6"
-            sx={{
-              fontWeight: 800,
-              background: "linear-gradient(135deg, #6366F1, #EC4899)",
-              backgroundClip: "text",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              letterSpacing: "-0.5px",
-            }}
-          >
+          <Typography variant="h6" fontWeight={700} color="text.primary">
             AuthHub
           </Typography>
         </Box>
@@ -95,7 +60,7 @@ export default function Navbar() {
               component={Link}
               href="/dashboard"
               startIcon={<DashboardIcon />}
-              sx={{ color: "text.primary", display: { xs: "none", sm: "flex" } }}
+              sx={{ display: { xs: "none", sm: "flex" } }}
             >
               Dashboard
             </Button>
@@ -107,25 +72,24 @@ export default function Navbar() {
                 alignItems: "center",
                 gap: 1,
                 cursor: "pointer",
-                borderRadius: "40px",
-                padding: "4px 12px 4px 4px",
+                borderRadius: 1,
+                padding: "4px 8px",
                 border: "1px solid",
                 borderColor: "divider",
                 "&:hover": { backgroundColor: "action.hover" },
-                transition: "background-color 0.2s",
               }}
             >
-              <Avatar src={avatarSrc} alt={user?.name} sx={{ width: 32, height: 32 }}>
+              <Avatar src={avatarSrc} alt={user?.name} sx={{ width: 30, height: 30 }}>
                 {user?.name?.[0]?.toUpperCase()}
               </Avatar>
               <Typography
                 variant="body2"
                 fontWeight={600}
-                sx={{ display: { xs: "none", sm: "block" }, color: "text.primary" }}
+                sx={{ display: { xs: "none", sm: "block" } }}
               >
                 {user?.name}
               </Typography>
-              <ArrowDownIcon sx={{ fontSize: 16, color: "text.secondary" }} />
+              <ArrowDownIcon sx={{ fontSize: 16 }} />
             </Box>
 
             <Menu
@@ -134,19 +98,13 @@ export default function Navbar() {
               onClose={handleMenuClose}
               transformOrigin={{ horizontal: "right", vertical: "top" }}
               anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
-              PaperProps={{ elevation: 3, sx: { borderRadius: 2, minWidth: 220, mt: 1 } }}
+              PaperProps={{ sx: { minWidth: 200, mt: 1 } }}
             >
               <Box sx={{ px: 2, py: 1.5 }}>
                 <Typography variant="subtitle2" fontWeight={700}>{user?.name}</Typography>
                 <Typography variant="caption" color="text.secondary">{user?.email}</Typography>
                 <Box mt={0.5}>
-                  <Chip
-                    label={user?.role}
-                    size="small"
-                    color={user?.role === "admin" ? "secondary" : "primary"}
-                    variant="outlined"
-                    sx={{ height: 20, fontSize: 11 }}
-                  />
+                  <Chip label={user?.role} size="small" variant="outlined" sx={{ height: 20, fontSize: 11 }} />
                 </Box>
               </Box>
               <Divider />
@@ -155,22 +113,16 @@ export default function Navbar() {
                 <ListItemText>Dashboard</ListItemText>
               </MenuItem>
               <Divider />
-              <MenuItem onClick={handleLogout} sx={{ color: "error.main" }}>
-                <ListItemIcon>
-                  <LogoutIcon fontSize="small" sx={{ color: "error.main" }} />
-                </ListItemIcon>
+              <MenuItem onClick={handleLogout}>
+                <ListItemIcon><LogoutIcon fontSize="small" /></ListItemIcon>
                 <ListItemText>Log Out</ListItemText>
               </MenuItem>
             </Menu>
           </Box>
         ) : (
           <Box sx={{ display: "flex", gap: 1 }}>
-            <Button component={Link} href="/login" variant="outlined" sx={{ borderRadius: "20px" }}>
-              Log In
-            </Button>
-            <Button component={Link} href="/register" variant="contained" sx={{ borderRadius: "20px" }}>
-              Sign Up
-            </Button>
+            <Button component={Link} href="/login" variant="outlined">Log In</Button>
+            <Button component={Link} href="/register" variant="contained">Sign Up</Button>
           </Box>
         )}
       </Toolbar>
