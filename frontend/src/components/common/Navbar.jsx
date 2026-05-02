@@ -56,17 +56,10 @@ export default function Navbar() {
       }}
     >
       <Toolbar sx={{ maxWidth: 1200, mx: "auto", width: "100%", px: { xs: 2, sm: 3 } }}>
-        {/* Logo */}
         <Box
           component={Link}
           href={isAuthenticated ? "/dashboard" : "/"}
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: 1,
-            textDecoration: "none",
-            flexGrow: 1,
-          }}
+          sx={{ display: "flex", alignItems: "center", gap: 1, textDecoration: "none", flexGrow: 1 }}
         >
           <Box
             sx={{
@@ -96,22 +89,17 @@ export default function Navbar() {
           </Typography>
         </Box>
 
-        {/* Right-side controls */}
         {isAuthenticated ? (
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <Button
               component={Link}
               href="/dashboard"
               startIcon={<DashboardIcon />}
-              sx={{
-                color: "text.primary",
-                display: { xs: "none", sm: "flex" },
-              }}
+              sx={{ color: "text.primary", display: { xs: "none", sm: "flex" } }}
             >
               Dashboard
             </Button>
 
-            {/* User menu */}
             <Box
               onClick={handleMenuOpen}
               sx={{
@@ -127,11 +115,7 @@ export default function Navbar() {
                 transition: "background-color 0.2s",
               }}
             >
-              <Avatar
-                src={avatarSrc}
-                alt={user?.name}
-                sx={{ width: 32, height: 32 }}
-              >
+              <Avatar src={avatarSrc} alt={user?.name} sx={{ width: 32, height: 32 }}>
                 {user?.name?.[0]?.toUpperCase()}
               </Avatar>
               <Typography
@@ -150,18 +134,11 @@ export default function Navbar() {
               onClose={handleMenuClose}
               transformOrigin={{ horizontal: "right", vertical: "top" }}
               anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
-              PaperProps={{
-                elevation: 3,
-                sx: { borderRadius: 2, minWidth: 220, mt: 1 },
-              }}
+              PaperProps={{ elevation: 3, sx: { borderRadius: 2, minWidth: 220, mt: 1 } }}
             >
               <Box sx={{ px: 2, py: 1.5 }}>
-                <Typography variant="subtitle2" fontWeight={700}>
-                  {user?.name}
-                </Typography>
-                <Typography variant="caption" color="text.secondary">
-                  {user?.email}
-                </Typography>
+                <Typography variant="subtitle2" fontWeight={700}>{user?.name}</Typography>
+                <Typography variant="caption" color="text.secondary">{user?.email}</Typography>
                 <Box mt={0.5}>
                   <Chip
                     label={user?.role}
@@ -188,20 +165,10 @@ export default function Navbar() {
           </Box>
         ) : (
           <Box sx={{ display: "flex", gap: 1 }}>
-            <Button
-              component={Link}
-              href="/login"
-              variant="outlined"
-              sx={{ borderRadius: "20px" }}
-            >
+            <Button component={Link} href="/login" variant="outlined" sx={{ borderRadius: "20px" }}>
               Log In
             </Button>
-            <Button
-              component={Link}
-              href="/register"
-              variant="contained"
-              sx={{ borderRadius: "20px" }}
-            >
+            <Button component={Link} href="/register" variant="contained" sx={{ borderRadius: "20px" }}>
               Sign Up
             </Button>
           </Box>

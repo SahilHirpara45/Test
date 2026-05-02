@@ -10,9 +10,6 @@ import {
 } from "../features/auth/authSlice";
 import PageLoader from "../components/common/PageLoader";
 
-/**
- * Root page — redirects to /dashboard if authenticated, /login if not.
- */
 export default function HomePage() {
   const dispatch = useDispatch();
   const router = useRouter();

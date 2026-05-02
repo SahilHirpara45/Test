@@ -11,10 +11,6 @@ import {
 import { useSelector } from "react-redux";
 import PageLoader from "./PageLoader";
 
-/**
- * Wraps a protected page. On mount, dispatches fetchMe() to rehydrate the
- * session from the httpOnly cookie. Redirects to /login if unauthenticated.
- */
 export default function ProtectedRoute({ children }) {
   const dispatch = useDispatch();
   const router = useRouter();

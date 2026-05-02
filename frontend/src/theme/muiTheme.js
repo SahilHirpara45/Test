@@ -6,24 +6,24 @@ const muiTheme = createTheme({
   palette: {
     mode: "light",
     primary: {
-      main: "#6366F1",      // Indigo-500
-      light: "#818CF8",     // Indigo-400
-      dark: "#4F46E5",      // Indigo-600
+      main: "#6366F1",
+      light: "#818CF8",
+      dark: "#4F46E5",
       contrastText: "#ffffff",
     },
     secondary: {
-      main: "#EC4899",      // Pink-500
-      light: "#F472B6",     // Pink-400
-      dark: "#DB2777",      // Pink-600
+      main: "#EC4899",
+      light: "#F472B6",
+      dark: "#DB2777",
       contrastText: "#ffffff",
     },
     background: {
-      default: "#F8FAFC",   // Slate-50
+      default: "#F8FAFC",
       paper: "#FFFFFF",
     },
     text: {
-      primary: "#0F172A",   // Slate-900
-      secondary: "#475569", // Slate-600
+      primary: "#0F172A",
+      secondary: "#475569",
     },
     error: {
       main: "#EF4444",

@@ -16,7 +16,6 @@ export default function LoginPage() {
   const isAuthenticated = useSelector(selectIsAuthenticated);
   const isInitialising = useSelector(selectAuthInitialising);
 
-  // Redirect already-authenticated users away from the login page
   useEffect(() => {
     if (!isInitialising && isAuthenticated) {
       router.replace("/dashboard");

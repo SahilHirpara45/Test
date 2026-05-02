@@ -3,10 +3,6 @@ import User from "../models/user.model.js";
 import ApiError from "../utils/ApiError.js";
 import asyncHandler from "../utils/asyncHandler.js";
 
-/**
- * Verifies the JWT from httpOnly cookie.
- * Attaches the authenticated user to req.user.
- */
 const protect = asyncHandler(async (req, _res, next) => {
   const token = req.cookies?.jwt;
 
@@ -30,10 +26,6 @@ const protect = asyncHandler(async (req, _res, next) => {
   next();
 });
 
-/**
- * Restricts route access to specific roles.
- * Must be used after `protect`.
- */
 const authorise =
   (...roles) =>
   (req, _res, next) => {

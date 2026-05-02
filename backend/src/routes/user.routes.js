@@ -4,7 +4,6 @@ import { protect } from "../middleware/auth.middleware.js";
 
 const router = Router();
 
-// All user routes require authentication
 router.use(protect);
 
 router.get("/", getAllUsers);

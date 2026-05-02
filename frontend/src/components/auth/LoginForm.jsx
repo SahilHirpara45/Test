@@ -37,10 +37,7 @@ export default function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
 
   const formik = useFormik({
-    initialValues: {
-      email: "",
-      password: "",
-    },
+    initialValues: { email: "", password: "" },
     validationSchema: loginSchema,
     onSubmit: async (values) => {
       dispatch(clearError());
@@ -63,7 +60,6 @@ export default function LoginForm() {
         maxWidth: 460,
       }}
     >
-      {/* Header */}
       <Box sx={{ textAlign: "center", mb: 4 }}>
         <Box
           sx={{
@@ -88,7 +84,6 @@ export default function LoginForm() {
         </Typography>
       </Box>
 
-      {/* Server error */}
       {serverError && (
         <Alert severity="error" sx={{ mb: 3, borderRadius: 2 }} onClose={() => dispatch(clearError())}>
           {serverError}
@@ -96,7 +91,6 @@ export default function LoginForm() {
       )}
 
       <Box component="form" onSubmit={formik.handleSubmit} noValidate>
-        {/* Email */}
         <TextField
           fullWidth
           id="email"
@@ -120,7 +114,6 @@ export default function LoginForm() {
           sx={{ mb: 2.5 }}
         />
 
-        {/* Password */}
         <TextField
           fullWidth
           id="password"
@@ -155,7 +148,6 @@ export default function LoginForm() {
           sx={{ mb: 3 }}
         />
 
-        {/* Submit */}
         <Button
           type="submit"
           fullWidth
@@ -164,30 +156,17 @@ export default function LoginForm() {
           disabled={isLoading || formik.isSubmitting}
           sx={{ py: 1.5, fontSize: "1rem" }}
         >
-          {isLoading ? (
-            <CircularProgress size={22} color="inherit" />
-          ) : (
-            "Sign In"
-          )}
+          {isLoading ? <CircularProgress size={22} color="inherit" /> : "Sign In"}
         </Button>
       </Box>
 
       <Divider sx={{ my: 3 }}>
-        <Typography variant="caption" color="text.disabled">
-          OR
-        </Typography>
+        <Typography variant="caption" color="text.disabled">OR</Typography>
       </Divider>
 
       <Typography variant="body2" align="center" color="text.secondary">
         Don&apos;t have an account?{" "}
-        <Link
-          href="/register"
-          style={{
-            color: "#6366F1",
-            fontWeight: 600,
-            textDecoration: "none",
-          }}
-        >
+        <Link href="/register" style={{ color: "#6366F1", fontWeight: 600, textDecoration: "none" }}>
           Create one
         </Link>
       </Typography>

@@ -63,12 +63,10 @@ function DashboardContent() {
     [dispatch]
   );
 
-  // Initial load
   useEffect(() => {
     loadUsers(page, search);
   }, [page, search, loadUsers]);
 
-  // Debounced search
   useEffect(() => {
     const timer = setTimeout(() => {
       setSearch(searchInput);
@@ -96,7 +94,6 @@ function DashboardContent() {
       }}
     >
       <Container maxWidth="lg">
-        {/* Hero / Welcome banner */}
         <Paper
           elevation={0}
           sx={{
@@ -109,7 +106,6 @@ function DashboardContent() {
             position: "relative",
           }}
         >
-          {/* Decorative circles */}
           {[
             { size: 200, top: -80, right: -50, opacity: 0.1 },
             { size: 140, top: 20, right: 100, opacity: 0.08 },
@@ -158,7 +154,6 @@ function DashboardContent() {
           </Box>
         </Paper>
 
-        {/* Toolbar */}
         <Box
           sx={{
             display: "flex",
@@ -169,7 +164,6 @@ function DashboardContent() {
             mb: 4,
           }}
         >
-          {/* Title + count */}
           <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
             <PeopleIcon sx={{ color: "primary.main", fontSize: 28 }} />
             <Box>
@@ -193,7 +187,6 @@ function DashboardContent() {
             )}
           </Box>
 
-          {/* Search + refresh */}
           <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
             <TextField
               size="small"
@@ -228,14 +221,12 @@ function DashboardContent() {
           </Box>
         </Box>
 
-        {/* Error */}
         {error && (
           <Alert severity="error" sx={{ mb: 3, borderRadius: 2 }}>
             {error}
           </Alert>
         )}
 
-        {/* User grid */}
         <Grid container spacing={3}>
           {isLoading
             ? Array.from({ length: 12 }).map((_, i) => (
@@ -274,7 +265,6 @@ function DashboardContent() {
             )}
         </Grid>
 
-        {/* Pagination */}
         {pagination && pagination.totalPages > 1 && (
           <Box sx={{ display: "flex", justifyContent: "center", mt: 6 }}>
             <Pagination

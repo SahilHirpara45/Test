@@ -12,9 +12,6 @@ import {
 } from "../features/auth/authSlice";
 import { logoutUser } from "../features/auth/authThunks";
 
-/**
- * Convenience hook to access auth state and actions.
- */
 const useAuth = () => {
   const dispatch = useDispatch();
   const router = useRouter();

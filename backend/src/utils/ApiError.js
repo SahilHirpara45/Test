@@ -1,7 +1,3 @@
-/**
- * Custom operational error class.
- * Thrown anywhere in the app; caught by the global error middleware.
- */
 class ApiError extends Error {
   constructor(
     statusCode,

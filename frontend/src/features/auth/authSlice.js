@@ -4,8 +4,8 @@ import { registerUser, loginUser, logoutUser, fetchMe } from "./authThunks";
 const initialState = {
   user: null,
   isAuthenticated: false,
-  isLoading: false,       // action in-flight
-  isInitialising: true,   // first-load fetchMe pending
+  isLoading: false,
+  isInitialising: true,
   error: null,
 };
 
@@ -23,7 +23,6 @@ const authSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
-    // ── Register ──────────────────────────────────────────────────────────────
     builder
       .addCase(registerUser.pending, (state) => {
         state.isLoading = true;
@@ -39,7 +38,6 @@ const authSlice = createSlice({
         state.error = action.payload;
       });
 
-    // ── Login ─────────────────────────────────────────────────────────────────
     builder
       .addCase(loginUser.pending, (state) => {
         state.isLoading = true;
@@ -55,7 +53,6 @@ const authSlice = createSlice({
         state.error = action.payload;
       });
 
-    // ── Logout ────────────────────────────────────────────────────────────────
     builder
       .addCase(logoutUser.fulfilled, (state) => {
         state.user = null;
@@ -63,12 +60,10 @@ const authSlice = createSlice({
         state.error = null;
       })
       .addCase(logoutUser.rejected, (state) => {
-        // Even if the server call fails, clear local state
         state.user = null;
         state.isAuthenticated = false;
       });
 
-    // ── Fetch Me (session rehydration) ────────────────────────────────────────
     builder
       .addCase(fetchMe.pending, (state) => {
         state.isInitialising = true;
@@ -88,7 +83,6 @@ const authSlice = createSlice({
 
 export const { clearError, resetAuth } = authSlice.actions;
 
-// Selectors
 export const selectUser = (state) => state.auth.user;
 export const selectIsAuthenticated = (state) => state.auth.isAuthenticated;
 export const selectAuthLoading = (state) => state.auth.isLoading;

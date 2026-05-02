@@ -11,12 +11,10 @@ export const makeStore = () =>
     middleware: (getDefaultMiddleware) =>
       getDefaultMiddleware({
         serializableCheck: {
-          // Ignore FormData in action payloads (register thunk)
           ignoredActionPaths: ["payload.formData"],
         },
       }),
     devTools: process.env.NODE_ENV !== "production",
   });
 
-// Inferred types (optional, useful for JS projects with JSDoc)
 export default makeStore;

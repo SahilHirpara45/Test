@@ -5,11 +5,9 @@ import handleUpload from "../middleware/upload.middleware.js";
 
 const router = Router();
 
-// Public routes
 router.post("/register", handleUpload, register);
 router.post("/login", login);
 
-// Protected routes
 router.post("/logout", protect, logout);
 router.get("/me", protect, getMe);
 

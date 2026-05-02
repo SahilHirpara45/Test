@@ -3,8 +3,6 @@ import ApiError from "../utils/ApiError.js";
 import ApiResponse from "../utils/ApiResponse.js";
 import asyncHandler from "../utils/asyncHandler.js";
 
-// ─── Get All Users (paginated) ────────────────────────────────────────────────
-
 const getAllUsers = asyncHandler(async (req, res) => {
   const page = Math.max(1, parseInt(req.query.page) || 1);
   const limit = Math.min(50, Math.max(1, parseInt(req.query.limit) || 12));
@@ -48,8 +46,6 @@ const getAllUsers = asyncHandler(async (req, res) => {
     )
   );
 });
-
-// ─── Get Single User by ID ────────────────────────────────────────────────────
 
 const getUserById = asyncHandler(async (req, res) => {
   const user = await User.findById(req.params.id).select("-password").lean();

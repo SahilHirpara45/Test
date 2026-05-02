@@ -1,13 +1,13 @@
 import * as Yup from "yup";
 
 const SUPPORTED_IMAGE_FORMATS = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
-const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
+const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 const imageFileSchema = (label = "Image") =>
   Yup.mixed()
     .nullable()
     .test("fileType", `${label} must be JPEG, PNG, or WebP`, (value) => {
-      if (!value) return true; // optional
+      if (!value) return true;
       return SUPPORTED_IMAGE_FORMATS.includes(value.type);
     })
     .test("fileSize", `${label} must be less than 5 MB`, (value) => {

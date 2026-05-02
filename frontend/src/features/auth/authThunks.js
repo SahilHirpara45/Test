@@ -1,10 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import authService from "../../services/authService";
 
-/**
- * Register a new user with profile images.
- * Receives a FormData object from the register form.
- */
 export const registerUser = createAsyncThunk(
   "auth/register",
   async (formData, { rejectWithValue }) => {
@@ -17,9 +13,6 @@ export const registerUser = createAsyncThunk(
   }
 );
 
-/**
- * Log in with credentials. Backend sets httpOnly cookie.
- */
 export const loginUser = createAsyncThunk(
   "auth/login",
   async (credentials, { rejectWithValue }) => {
@@ -32,9 +25,6 @@ export const loginUser = createAsyncThunk(
   }
 );
 
-/**
- * Log out. Backend clears the JWT cookie.
- */
 export const logoutUser = createAsyncThunk(
   "auth/logout",
   async (_, { rejectWithValue }) => {
@@ -47,10 +37,6 @@ export const logoutUser = createAsyncThunk(
   }
 );
 
-/**
- * Rehydrate session on page load by verifying the httpOnly cookie.
- * Silently fails if the user is not authenticated.
- */
 export const fetchMe = createAsyncThunk(
   "auth/fetchMe",
   async (_, { rejectWithValue }) => {

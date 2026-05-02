@@ -41,7 +41,6 @@ const usersSlice = createSlice({
 
 export const { clearUsersError, resetUsers } = usersSlice.actions;
 
-// Selectors
 export const selectUsers = (state) => state.users.users;
 export const selectUsersPagination = (state) => state.users.pagination;
 export const selectUsersLoading = (state) => state.users.isLoading;

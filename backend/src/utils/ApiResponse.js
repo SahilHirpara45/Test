@@ -1,7 +1,3 @@
-/**
- * Standardised API response wrapper.
- * Every successful response follows: { success, statusCode, message, data }
- */
 class ApiResponse {
   constructor(statusCode, data, message = "Success") {
     this.success = statusCode < 400;

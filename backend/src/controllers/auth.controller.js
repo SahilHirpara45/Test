@@ -4,10 +4,6 @@ import ApiResponse from "../utils/ApiResponse.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import generateTokenAndSetCookie from "../utils/generateToken.js";
 
-/**
- * Build the public URL path for an uploaded file.
- * Returns null if no file is provided.
- */
 const getFileUrl = (req, file) => {
   if (!file) return null;
   const relativePath = file.path
@@ -15,8 +11,6 @@ const getFileUrl = (req, file) => {
     .split("uploads/")[1];
   return `/uploads/${relativePath}`;
 };
-
-// ─── Register ────────────────────────────────────────────────────────────────
 
 const register = asyncHandler(async (req, res) => {
   const { name, email, password, bio } = req.body;
@@ -64,8 +58,6 @@ const register = asyncHandler(async (req, res) => {
   );
 });
 
-// ─── Login ────────────────────────────────────────────────────────────────────
-
 const login = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
 
@@ -73,7 +65,6 @@ const login = asyncHandler(async (req, res) => {
     throw new ApiError(400, "Email and password are required.");
   }
 
-  // Explicitly select password (excluded by default in the schema)
   const user = await User.findOne({ email: email.toLowerCase() }).select(
     "+password"
   );
@@ -104,8 +95,6 @@ const login = asyncHandler(async (req, res) => {
   );
 });
 
-// ─── Logout ───────────────────────────────────────────────────────────────────
-
 const logout = asyncHandler(async (_req, res) => {
   res.clearCookie("jwt", {
     httpOnly: true,
@@ -118,10 +107,7 @@ const logout = asyncHandler(async (_req, res) => {
     .json(new ApiResponse(200, {}, "Logged out successfully."));
 });
 
-// ─── Get Current User ─────────────────────────────────────────────────────────
-
 const getMe = asyncHandler(async (req, res) => {
-  // req.user is attached by the `protect` middleware
   const user = req.user;
 
   res.status(200).json(
